@@ -1,0 +1,16 @@
+{
+  "name": "Birdex",
+  "short_name": "Birdex",
+  "description": "A bird log in a handheld field unit, with trading-card entries.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#6A1322",
+  "theme_color": "#6A1322",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
