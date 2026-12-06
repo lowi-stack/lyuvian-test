@@ -1,7 +1,7 @@
 {
-  "name": "Birdex",
-  "short_name": "Birdex",
-  "description": "A bird log in a handheld field unit, with trading-card entries.",
+  "name": "Lyuvian",
+  "short_name": "Lyuvian",
+  "description": "Discover. Document. Collect. A portable avian field archive and LUV-01 specimen reader.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
