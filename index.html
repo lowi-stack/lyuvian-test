@@ -749,7 +749,7 @@ input[type="file"].file { position: absolute; width: 1px; height: 1px; opacity: 
     var name = "lyuvian-test-backup-" + todayIso() + ".json", blob = new Blob([payload], { type: "application/json" }), f = null;
     try { f = new File([blob], name, { type: "application/json" }); } catch (e) {}
     if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
-      navigator.share({ files: [f], title: "Birdex backup" }).then(function () { msg.textContent = "BACKUP SHARED."; }, function (err) { if (!err || err.name !== "AbortError") download(blob, name, msg); });
+      navigator.share({ files: [f], title: "Lyuvian backup" }).then(function () { msg.textContent = "BACKUP SHARED."; }, function (err) { if (!err || err.name !== "AbortError") download(blob, name, msg); });
       return;
     }
     download(blob, name, msg);
