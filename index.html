@@ -318,6 +318,21 @@ input[type="file"].file { position: absolute; width: 1px; height: 1px; opacity: 
 @media(prefers-reduced-motion:reduce){.luv-reader *{animation:none!important;transition:none!important}}
 
 
+
+:root{--cream:#dce7eb;--cream-hi:#f1f7f8;--cream-lo:#a7bac2;--cream-edge:#536d78;--maroon:#14232d;--maroon-hi:#1d3946;--maroon-lo:#07121a;--maroon-edge:#030a0f;--ink:#07151d;--lcd-bg:#06151d;--lcd-fg:#9df4ff;--lcd-dim:#64b9c5;--lcd-line:rgba(94,224,241,.32);--lamp:#ffbd69;--lamp-off:#1b3b45}
+html,body{background:#07121a}body{background-image:linear-gradient(rgba(75,190,210,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(75,190,210,.035) 1px,transparent 1px);background-size:28px 28px}
+.top,.console,.ov-bar{background:linear-gradient(135deg,#1c3542,#0d1b24 72%,#172a35);border-color:rgba(107,225,239,.28)}.top{box-shadow:0 3px 0 #050d13,0 5px 0 #41606a}
+.brand h1{text-shadow:0 0 14px rgba(89,225,241,.22)}.brand p,.lampcol,.serial{color:#81cbd4}
+.key{color:#d8f5f7;background:linear-gradient(180deg,#40545b,#1d3038 58%,#12232b);border:1px solid #607e85;box-shadow:0 3px 0 #071218,0 6px 9px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.2)}
+.key.dark,.key.dark.sm{color:#c8fbff;background:linear-gradient(180deg,#176477,#0b3441 60%,#071c25);border:1px solid #39a8b7;box-shadow:0 3px 0 #031016,0 5px 8px rgba(0,0,0,.5),inset 0 1px rgba(183,250,255,.22)}
+.key.danger{color:#ffbd69;box-shadow:inset 0 0 0 1px #ffbd69}.lamp.on{background:#6df5ec;box-shadow:0 0 10px 3px rgba(74,240,233,.55),0 0 0 1px #09242c}
+.cavity{background:repeating-linear-gradient(90deg,rgba(90,225,240,.08) 0 1px,transparent 1px 7px),#06151d}.empty-bay{border-color:rgba(110,235,246,.45);color:#a9f4fb;text-shadow:0 0 10px rgba(91,228,240,.4)}
+.console{box-shadow:0 -3px 0 #55727b,0 -5px 0 #07121a}.bezel{background:#06141c}.lcd{background:radial-gradient(120% 90% at 50% 35%,#123d48,#04141c 72%);color:#a7f6ff}
+.controls{background:linear-gradient(145deg,#cbd7d9,#82979d)}.well{background:#536d75;box-shadow:inset 0 4px 8px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.6)}
+.knob{background:radial-gradient(circle,#123c49 0 58%,transparent 59%),repeating-conic-gradient(#3e8c99 0 5deg,#102b35 5deg 10deg)}.knob::after{background:radial-gradient(circle at 35% 30%,#d7f0ee,#78949a)}.knob i{background:#9df4ff}
+.ov{background:#06151d;color:#c8f8fb}.in{border-color:rgba(103,222,235,.4);background:rgba(0,10,16,.55);color:#d8f8fa}.in::placeholder{color:#6f9ba3}.msg{color:#ffbd69}
+.hk .key.sm{min-width:48px}@media(max-width:390px){.top{gap:6px;padding-left:10px;padding-right:10px}.brand h1{font-size:23px}.hk{gap:5px}.hk .key.sm{padding:0 7px;font-size:12px;letter-spacing:.06em}}
+
 </style>
   <link rel="stylesheet" href="reader-motion.css?v=1">
 </head>
@@ -334,7 +349,8 @@ input[type="file"].file { position: absolute; width: 1px; height: 1px; opacity: 
     grassland: { label: "Open land", f: "#B9831A", f2: "#8A5E0E", t: "#F4E7C2", tx: "#FCF6E4", s1: "#FBE7A6", s2: "#E2B24A", icon: '<path d="M4 21C4 14 5 9 8 4c.5 6 1 11 1 17zM10 21c0-8 1-13 4-18 1 6 1 12 0 18zM16 21c0-5 1-9 4-12 0 5 0 8-1 12z" fill="#fff"/>' },
     coast:     { label: "Coast",     f: "#1D7F86", f2: "#135A60", t: "#D2ECEC", tx: "#EEF8F8", s1: "#C8EEF0", s2: "#4FB3B8", icon: '<circle cx="12" cy="8" r="4" fill="#fff"/><path d="M3 16q3-3 6 0t6 0 6 0M3 21q3-3 6 0t6 0 6 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' },
     urban:     { label: "Urban",     f: "#5B6676", f2: "#3D4654", t: "#DFE3E8", tx: "#F2F4F6", s1: "#D6DBE2", s2: "#8C97A6", icon: '<path d="M3 21V10h6v11zM9 21V3h7v18zM16 21v-8h5v8z" fill="#fff"/>' },
-    mountain:  { label: "Mountain",  f: "#6B4AA0", f2: "#4B3275", t: "#E4DCF1", tx: "#F4EFFA", s1: "#D9CDF0", s2: "#8F78C4", icon: '<path d="M2 20 9 6l4 7 3-4 6 11z" fill="#fff"/>' }
+    mountain:  { label: "Mountain",  f: "#6B4AA0", f2: "#4B3275", t: "#E4DCF1", tx: "#F4EFFA", s1: "#D9CDF0", s2: "#8F78C4", icon: '<path d="M2 20 9 6l4 7 3-4 6 11z" fill="#fff"/>' },
+    unknown:   { label: "Unclassified", f: "#365864", f2: "#203b45", t: "#d9e9ec", tx: "#f0f7f8", s1: "#a7dce2", s2: "#4d8792", icon: '<circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7v6m0 4h.01" stroke="#fff" stroke-width="2"/>' }
   };
   var RARITY = ["", "Very common", "Common", "Uncommon", "Rare", "Very rare"];
 
@@ -414,7 +430,9 @@ input[type="file"].file { position: absolute; width: 1px; height: 1px; opacity: 
     if (studied) tags.push("Studied");
     var len = (b.name || "").length;
     var art = h("div", { class: "c-art" });
-    if (b.photo && /^data:image\//.test(b.photo)) art.append(h("img", { src: b.photo, alt: "" })); else art.append(svgEl(birdSvg(b)));
+    if (b.photo && /^data:image\\//.test(b.photo)) art.append(h("img", { src: b.photo, alt: "" }));
+    else if (b.wikiImageUrl) art.append(h("img", { src: b.wikiImageUrl, alt: "Reference image of " + b.name, loading: "lazy" }));
+    else art.append(svgEl(birdSvg(b)));
     if (!seen) art.append(h("span", { class: "ribbon", text: "Not yet seen" }));
     var orb = h("span", { class: "orb" });
     orb.append(svgEl('<svg viewBox="0 0 24 24" aria-hidden="true">' + hb.icon + "</svg>"));
@@ -835,10 +853,14 @@ input[type="file"].file { position: absolute; width: 1px; height: 1px; opacity: 
     els.newBtn = key("+ New", "sm", function () { openForm(null); });
     els.menuBtn = h("button", { class: "key sm", type: "button" }, "Menu", els.menuLamp);
     els.menuBtn.addEventListener("click", function () { tick(); openMenu(); });
+    els.readerBtn = key("LUV-01", "sm", function () {
+      var readerPanel = document.getElementById("luv-reader");
+      if (readerPanel) readerPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     var top = h("header", { class: "top" },
       h("div", { class: "brand" }, h("h1", { text: "Lyuvian" }), h("p", { text: "Discover. Document. Collect." })),
       h("div", { class: "lamps" }, h("div", { class: "lampcol" }, h("span", { class: "lamp on" }), "PWR"), h("div", { class: "lampcol" }, els.saveLamp, "SAVE")),
-      h("div", { class: "hk" }, els.newBtn, els.menuBtn));
+      h("div", { class: "hk" }, els.newBtn, els.readerBtn, els.menuBtn));
 
     els.slot = h("div", { class: "slot" });
     els.scan = h("div", { class: "scan" });
@@ -871,7 +893,7 @@ input[type="file"].file { position: absolute; width: 1px; height: 1px; opacity: 
     var controls = h("section", { class: "controls" },
       h("div", { class: "dial-row" }, els.prev, well, els.next),
       h("div", { class: "tog-row" }, els.seenKey, els.studiedKey, els.editKey),
-      h("p", { class: "serial", text: "BX-01 / Serial 0001 / Field notes" }));
+      h("p", { class: "serial", text: "LUV-01 / FIELD INTELLIGENCE SYSTEM" }));
     screws(controls);
 
     document.getElementById("app").append(h("div", { class: "unit" }, top, bay, consoleEl, controls));
@@ -943,6 +965,17 @@ input[type="file"].file { position: absolute; width: 1px; height: 1px; opacity: 
     });
     if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   }
+
+  document.addEventListener("lyuvian:add-to-collection",function(event){
+    var specimen=event.detail||{},name=String(specimen.title||"").trim();if(!name)return;
+    if(!ready||!canWrite){window.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,error:true,message:"COLLECTION IS STILL INITIALIZING. TRY AGAIN."}}));return;}
+    var existing=birds.find(function(b){return(b.name||"").toLowerCase()===name.toLowerCase();});
+    if(existing){cur=existing.id;filt.q="";filt.status="all";filt.hab="all";mode="info";renderAll();window.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,duplicate:true,message:"ALREADY IN COLLECTION / OPENED EXISTING CARD."}}));return;}
+    var maxNo=birds.reduce(function(m,b){return Math.max(m,b.no||0);},0);
+    var note=[specimen.description||"",specimen.extract||"",specimen.sourceUrl?"Reference: "+specimen.sourceUrl:""].filter(Boolean).join("\n\n").slice(0,3900);
+    var record={id:newId(),no:maxNo+1,createdAt:Date.now(),name:name,sci:"",family:"Bird",habitat:"unknown",rarity:2,lengthCm:null,wingspanCm:null,colors:["#35c6e8","#e6b45c"],studied:false,seen:false,call:"",notes:note||"Wikipedia reference specimen. Add field notes after verification.",photo:"",wikiImageUrl:specimen.imageUrl||"",sourceUrl:specimen.sourceUrl||"",sightings:[]};
+    persist(record).then(function(){cur=record.id;filt.q="";filt.status="all";filt.hab="all";mode="info";renderAll("next");window.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,added:true,message:"SPECIMEN ADDED TO COLLECTION / NOT MARKED AS SEEN."}}));}).catch(function(){window.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,error:true,message:"SAVE FAILED. CHECK DEVICE STORAGE."}}));});
+  });
   boot();
 })();
 </script>
