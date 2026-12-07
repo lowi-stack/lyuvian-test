@@ -334,7 +334,7 @@ html,body{background:#07121a}body{background-image:linear-gradient(rgba(75,190,2
 .hk .key.sm{min-width:48px}@media(max-width:390px){.top{gap:6px;padding-left:10px;padding-right:10px}.brand h1{font-size:23px}.hk{gap:5px}.hk .key.sm{padding:0 7px;font-size:12px;letter-spacing:.06em}}
 
 </style>
-  <link rel="stylesheet" href="reader-motion.css?v=1">
+  <link rel="stylesheet" href="reader-motion.css">
 </head>
 <body>
 <div id="app"></div>
@@ -968,13 +968,13 @@ html,body{background:#07121a}body{background-image:linear-gradient(rgba(75,190,2
 
   document.addEventListener("lyuvian:add-to-collection",function(event){
     var specimen=event.detail||{},name=String(specimen.title||"").trim();if(!name)return;
-    if(!ready||!canWrite){window.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,error:true,message:"COLLECTION IS STILL INITIALIZING. TRY AGAIN."}}));return;}
+    if(!ready||!canWrite){document.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,error:true,message:"COLLECTION IS STILL INITIALIZING. TRY AGAIN."}}));return;}
     var existing=birds.find(function(b){return(b.name||"").toLowerCase()===name.toLowerCase();});
-    if(existing){cur=existing.id;filt.q="";filt.status="all";filt.hab="all";mode="info";renderAll();window.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,duplicate:true,message:"ALREADY IN COLLECTION / OPENED EXISTING CARD."}}));return;}
+    if(existing){cur=existing.id;filt.q="";filt.status="all";filt.hab="all";mode="info";renderAll();document.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,duplicate:true,message:"ALREADY IN COLLECTION / OPENED EXISTING CARD."}}));return;}
     var maxNo=birds.reduce(function(m,b){return Math.max(m,b.no||0);},0);
     var note=[specimen.description||"",specimen.extract||"",specimen.sourceUrl?"Reference: "+specimen.sourceUrl:""].filter(Boolean).join("\n\n").slice(0,3900);
     var record={id:newId(),no:maxNo+1,createdAt:Date.now(),name:name,sci:"",family:"Bird",habitat:"unknown",rarity:2,lengthCm:null,wingspanCm:null,colors:["#35c6e8","#e6b45c"],studied:false,seen:false,call:"",notes:note||"Wikipedia reference specimen. Add field notes after verification.",photo:"",wikiImageUrl:specimen.imageUrl||"",sourceUrl:specimen.sourceUrl||"",sightings:[]};
-    persist(record).then(function(){cur=record.id;filt.q="";filt.status="all";filt.hab="all";mode="info";renderAll("next");window.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,added:true,message:"SPECIMEN ADDED TO COLLECTION / NOT MARKED AS SEEN."}}));}).catch(function(){window.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,error:true,message:"SAVE FAILED. CHECK DEVICE STORAGE."}}));});
+    persist(record).then(function(){cur=record.id;filt.q="";filt.status="all";filt.hab="all";mode="info";renderAll("next");document.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,added:true,message:"SPECIMEN ADDED TO COLLECTION / NOT MARKED AS SEEN."}}));}).catch(function(){document.dispatchEvent(new CustomEvent("lyuvian:collection-result",{detail:{title:name,error:true,message:"SAVE FAILED. CHECK DEVICE STORAGE."}}));});
   });
   boot();
 })();
