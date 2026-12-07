@@ -430,7 +430,7 @@ html,body{background:#07121a}body{background-image:linear-gradient(rgba(75,190,2
     if (studied) tags.push("Studied");
     var len = (b.name || "").length;
     var art = h("div", { class: "c-art" });
-    if (b.photo && /^data:image\\//.test(b.photo)) art.append(h("img", { src: b.photo, alt: "" }));
+    if (b.photo && /^data:image\//.test(b.photo)) art.append(h("img", { src: b.photo, alt: "" }));
     else if (b.wikiImageUrl) art.append(h("img", { src: b.wikiImageUrl, alt: "Reference image of " + b.name, loading: "lazy" }));
     else art.append(svgEl(birdSvg(b)));
     if (!seen) art.append(h("span", { class: "ribbon", text: "Not yet seen" }));
